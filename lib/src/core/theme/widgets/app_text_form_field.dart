@@ -37,7 +37,7 @@ class AppTextFormField extends StatelessWidget {
         hintText: hintText,
         labelStyle: const TextStyle(color: Colors.white70),
         filled: true,
-        fillColor: const Color(0xff282A28),
+        fillColor: const Color(0xFF1f202e),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
           borderSide: BorderSide.none,

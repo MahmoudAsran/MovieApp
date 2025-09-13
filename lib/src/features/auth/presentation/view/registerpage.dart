@@ -41,7 +41,7 @@ class _RegisterpageState extends State<Registerpage> {
     setState(() => _isLoading = true);
 
     try {
-      // إنشاء الحساب
+
       UserCredential? userCred = await manager.createUserWithEmailAndPassword(
         emailAddress: emailController.text.trim(),
         password: passwordController.text.trim(),
@@ -58,7 +58,7 @@ class _RegisterpageState extends State<Registerpage> {
           "createdAt": FieldValue.serverTimestamp(),
         });
 
-        // ✅ التنقل للـ Home بعد النجاح
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => MainLayout()),

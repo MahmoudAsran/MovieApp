@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:lottie/lottie.dart';
 import 'package:movieapp/src/core/theme/app_color.dart';
 import '../../../../core/theme/widgets/app_text_form_field.dart';
 
@@ -77,7 +78,10 @@ class _ForgotPasswordState extends State<Forgotpassword> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset("assets/images/forgotpassword.png"),
+          Lottie.asset(
+          "assets/lottie/forget.json",
+          height: 300,
+        ),
             const SizedBox(height: 24),
 
             AppTextFormField(

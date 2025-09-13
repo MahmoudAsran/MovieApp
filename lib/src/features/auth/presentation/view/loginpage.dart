@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:movieapp/src/core/theme/app_color.dart';
@@ -41,8 +42,12 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   children: [
                     const SizedBox(height: 77),
-                    Center(child: Image.asset("assets/images/splash.png")),
-                    const SizedBox(height: 70),
+                    Center(
+                      child: Lottie.asset(
+                        "assets/lottie/Movie Loading.json",
+                        height: 250,
+                      ),
+                    ),
 
                     AppTextFormField(
                       label: tr("email"),
@@ -105,38 +110,38 @@ class _LoginPageState extends State<LoginPage> {
                         onPressed: vm.isLoading
                             ? null
                             : () async {
-                          await vm.loginWithEmail(
-                            emailController.text.trim(),
-                            passwordController.text.trim(),
-                          );
-                          if (vm.user != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Login Successful!'),
-                              ),
-                            );
-                            Navigator.pushReplacementNamed(
-                              context,
-                              MainLayout.routename,
-                            );
-                          } else if (vm.errorMessage != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(vm.errorMessage!)),
-                            );
-                          }
-                        },
+                                await vm.loginWithEmail(
+                                  emailController.text.trim(),
+                                  passwordController.text.trim(),
+                                );
+                                if (vm.user != null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Login Successful!'),
+                                    ),
+                                  );
+                                  Navigator.pushReplacementNamed(
+                                    context,
+                                    MainLayout.routename,
+                                  );
+                                } else if (vm.errorMessage != null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(vm.errorMessage!)),
+                                  );
+                                }
+                              },
                         child: vm.isLoading
                             ? const CircularProgressIndicator(
-                          color: Colors.black,
-                        )
+                                color: Colors.black,
+                              )
                             : Text(
-                          tr("login"),
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                                tr("login"),
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                       ),
                     ),
                     const SizedBox(height: 22),
@@ -213,23 +218,23 @@ class _LoginPageState extends State<LoginPage> {
                         onPressed: vm.isLoading
                             ? null
                             : () async {
-                          await vm.loginWithGoogle();
-                          if (vm.user != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Google Login Successful!'),
-                              ),
-                            );
-                            Navigator.pushReplacementNamed(
-                              context,
-                              MainLayout.routename,
-                            );
-                          } else if (vm.errorMessage != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(vm.errorMessage!)),
-                            );
-                          }
-                        },
+                                await vm.loginWithGoogle();
+                                if (vm.user != null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Google Login Successful!'),
+                                    ),
+                                  );
+                                  Navigator.pushReplacementNamed(
+                                    context,
+                                    MainLayout.routename,
+                                  );
+                                } else if (vm.errorMessage != null) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text(vm.errorMessage!)),
+                                  );
+                                }
+                              },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -252,43 +257,6 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 33),
-
-                    SizedBox(
-                      width: 100,
-                      child: Directionality(
-                        textDirection: ui.TextDirection.rtl,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(25),
-                            border: Border.all(
-                              color: AppColors.yellow,
-                              width: 2,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              _buildFlag(
-                                asset: "assets/icons/usa.png",
-                                isSelected: currentLocale == "en",
-                                onTap: () =>
-                                    context.setLocale(const Locale('en')),
-                              ),
-                              const SizedBox(width: 12),
-                              _buildFlag(
-                                asset: "assets/icons/EG.png",
-                                isSelected: currentLocale == "ar",
-                                onTap: () =>
-                                    context.setLocale(const Locale('ar')),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),

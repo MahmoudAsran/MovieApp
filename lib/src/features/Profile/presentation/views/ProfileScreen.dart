@@ -41,13 +41,13 @@ class Profile extends StatelessWidget {
         return DefaultTabController(
           length: 2,
           child: Scaffold(
-            backgroundColor: const Color(0xFF121312),
+            backgroundColor:  AppColors.yellow,
             body: Column(
               children: [
                 Flexible(
                   flex: 0,
                   child: Container(
-                    color: const Color(0xFF212121),
+                    color:  AppColors.black,
                     child: SafeArea(
                       child: Column(
                         children: [
@@ -136,7 +136,7 @@ class Profile extends StatelessWidget {
                                 userData['name'] ?? "No Name",
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 30,
+                                  fontSize: 24,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -145,7 +145,7 @@ class Profile extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 24,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                               const Text(
@@ -153,7 +153,7 @@ class Profile extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 24,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],
@@ -229,10 +229,10 @@ class Profile extends StatelessWidget {
 
                           // Tabs
                           const TabBar(
-                            unselectedLabelColor: Colors.yellow,
-                            indicatorColor: Colors.yellow,
+                            unselectedLabelColor: AppColors.yellow,
+                            indicatorColor: AppColors.yellow,
                             indicatorWeight: 4,
-                            dividerColor: Color(0xFF202020),
+                            dividerColor: AppColors.white,
                             indicatorSize: TabBarIndicatorSize.tab,
                             labelColor: Colors.white,
                             labelStyle: TextStyle(
@@ -243,12 +243,12 @@ class Profile extends StatelessWidget {
                             tabs: [
                               Tab(
                                 icon: Icon(Icons.list,
-                                    color: Colors.yellow, size: 35),
+                                    color: AppColors.yellow, size: 35),
                                 text: "Watch List",
                               ),
                               Tab(
                                 icon: Icon(Icons.folder,
-                                    color: Colors.yellow, size: 35),
+                                    color: AppColors.yellow, size: 35),
                                 text: "History",
                               ),
                             ],
@@ -261,7 +261,7 @@ class Profile extends StatelessWidget {
 
                 Expanded(
                   child: Container(
-                    color: const Color(0xFF121312),
+                    color: AppColors.black,
                     child: TabBarView(
                       children: [
                         StreamBuilder<QuerySnapshot>(

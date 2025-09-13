@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
+import 'package:movieapp/src/core/theme/app_color.dart';
 import 'package:provider/provider.dart';
 
 import '../../../movies/presentation/view/Moviedetails.dart';
@@ -15,7 +17,7 @@ class SearchScreen extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => SearchViewModel(),
       child: Scaffold(
-        backgroundColor: const Color(0xFF121312),
+        backgroundColor: AppColors.black,
         body: Column(
           children: [
             SafeArea(
@@ -41,7 +43,7 @@ class SearchScreen extends StatelessWidget {
                         vertical: 14,
                         horizontal: 8,
                       ),
-                      fillColor: const Color(0xFF282A28),
+                      fillColor: const Color(0xFF1f202e),
                       filled: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -68,7 +70,7 @@ class SearchScreen extends StatelessWidget {
 
                   if (viewModel.movies.isEmpty) {
                     return Center(
-                      child: Image.asset("assets/images/Empty 1.png"),
+                      child: Lottie.asset("assets/lottie/Movie Loading.json",height: 250),
                     );
                   }
 

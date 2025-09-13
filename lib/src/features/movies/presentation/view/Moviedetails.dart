@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../../../core/theme/app_color.dart';
 import '../viewmodels/MovieDetailsViewModel.dart';
 
 class Moviedetails extends StatelessWidget {
@@ -18,20 +19,20 @@ class Moviedetails extends StatelessWidget {
         builder: (context, vm, _) {
           if (vm.isLoading) {
             return const Scaffold(
-              backgroundColor: Colors.black,
+              backgroundColor: AppColors.black,
               body: Center(
-                child: CircularProgressIndicator(color: Colors.red),
+                child: CircularProgressIndicator(color: AppColors.yellow),
               ),
             );
           }
 
           if (vm.errorMessage != null) {
             return Scaffold(
-              backgroundColor: Colors.black,
+              backgroundColor: AppColors.black,
               body: Center(
                 child: Text(
                   vm.errorMessage!,
-                  style: const TextStyle(color: Colors.red),
+                  style: const TextStyle(color: AppColors.yellow),
                 ),
               ),
             );
@@ -40,32 +41,32 @@ class Moviedetails extends StatelessWidget {
           final movie = vm.movie;
           if (movie == null) {
             return const Scaffold(
-              backgroundColor: Colors.black,
+              backgroundColor: AppColors.black,
               body: Center(
                 child: Text(
                   "No movie details available",
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: AppColors.white),
                 ),
               ),
             );
           }
 
           return Scaffold(
-            backgroundColor: Colors.black,
+            backgroundColor: AppColors.black,
             body: CustomScrollView(
               slivers: [
                 SliverAppBar(
-                  backgroundColor: Colors.black,
+                  backgroundColor: AppColors.black,
                   expandedHeight: 400,
                   pinned: true,
                   leading: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
+                    icon: const Icon(Icons.arrow_back_ios, color: AppColors.white),
                     onPressed: () => Navigator.pop(context),
                   ),
                   actions: [
                     IconButton(
                       icon: const Icon(Icons.bookmark_add,
-                          color: Colors.white, size: 28),
+                          color: AppColors.yellow, size: 28),
                       onPressed: () async {
                         final uid = FirebaseAuth.instance.currentUser!.uid;
                         await FirebaseFirestore.instance
@@ -86,7 +87,7 @@ class Moviedetails extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text("Movie saved to Watchlist!"),
-                            backgroundColor: Colors.green,
+                            backgroundColor: AppColors.yellow,
                           ),
                         );
                       },
@@ -95,7 +96,7 @@ class Moviedetails extends StatelessWidget {
                   flexibleSpace: FlexibleSpaceBar(
                     title: Text(
                       movie.title ?? "",
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: AppColors.white),
                     ),
                     background: Stack(
                       fit: StackFit.expand,
@@ -115,7 +116,7 @@ class Moviedetails extends StatelessWidget {
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
-                              colors: [Colors.transparent, Colors.black],
+                              colors: [Colors.transparent, AppColors.black],
                               stops: [0.25, 1.0],
                             ),
                           ),
@@ -133,7 +134,7 @@ class Moviedetails extends StatelessWidget {
                         padding: const EdgeInsets.all(16),
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.red,
+                            backgroundColor: AppColors.yellow,
                             minimumSize: const Size(double.infinity, 58),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -159,14 +160,14 @@ class Moviedetails extends StatelessWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text("Movie added to History!"),
-                                backgroundColor: Colors.blue,
+                                backgroundColor: AppColors.yellow,
                               ),
                             );
                           },
                           child: const Text(
                             "Watch",
                             style: TextStyle(
-                              color: Colors.white,
+                              color: AppColors.black,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
@@ -218,7 +219,7 @@ class Moviedetails extends StatelessWidget {
                         child: Text(
                           "No similar movies found",
                           style: TextStyle(
-                              color: Colors.white70, fontSize: 16),
+                              color: AppColors.black, fontSize: 16),
                         ),
                       )
                           : GridView.builder(
@@ -255,15 +256,16 @@ class Moviedetails extends StatelessWidget {
                                     borderRadius:
                                     BorderRadius.circular(8),
                                     child: Image.network(
-                                      suggestion.mediumCoverImage != null &&
+                                      suggestion.mediumCoverImage !=
+                                          null &&
                                           suggestion.mediumCoverImage!
                                               .isNotEmpty
                                           ? suggestion.mediumCoverImage!
                                           : "https://via.placeholder.com/200x300.png?text=No+Image",
                                       width: double.infinity,
                                       fit: BoxFit.cover,
-                                      errorBuilder: (context, error,
-                                          stackTrace) =>
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
                                           Image.asset(
                                             "assets/images/placeholder.png",
                                             fit: BoxFit.cover,
@@ -275,7 +277,7 @@ class Moviedetails extends StatelessWidget {
                                 Text(
                                   suggestion.title ?? "",
                                   style: const TextStyle(
-                                    color: Colors.white70,
+                                    color: AppColors.black,
                                     fontSize: 14,
                                   ),
                                   maxLines: 1,
@@ -300,7 +302,7 @@ class Moviedetails extends StatelessWidget {
                               ? movie.descriptionIntro!
                               : "No summary available",
                           style: const TextStyle(
-                            color: Colors.white70,
+                            color: AppColors.yellow,
                             fontSize: 16,
                           ),
                         ),
@@ -317,7 +319,8 @@ class Moviedetails extends StatelessWidget {
                             name: actor.name ?? "Unknown",
                             character: actor.characterName ?? "",
                           );
-                        }).toList() ?? [],
+                        }).toList() ??
+                            [],
                       ),
 
                       const SizedBox(height: 20),
@@ -329,14 +332,15 @@ class Moviedetails extends StatelessWidget {
                         runSpacing: 8,
                         children: movie.genres
                             ?.map((genre) => Chip(
-                          backgroundColor: Colors.red,
+                          backgroundColor: AppColors.yellow,
                           label: Text(
                             genre,
                             style: const TextStyle(
-                                color: Colors.white),
+                                color: AppColors.white),
                           ),
                         ))
-                            .toList() ?? [],
+                            .toList() ??
+                            [],
                       ),
 
                       const SizedBox(height: 30),
@@ -355,14 +359,14 @@ class Moviedetails extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: AppColors.white.withOpacity(0.05),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          Icon(icon, color: Colors.yellow, size: 22),
+          Icon(icon, color: AppColors.yellow, size: 22),
           const SizedBox(width: 6),
-          Text(text, style: const TextStyle(color: Colors.white70)),
+          Text(text, style: const TextStyle(color: AppColors.white)),
         ],
       ),
     );
@@ -374,7 +378,7 @@ class Moviedetails extends StatelessWidget {
       child: Text(
         title,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppColors.white,
           fontWeight: FontWeight.w700,
           fontSize: 18,
         ),
@@ -411,15 +415,15 @@ class Moviedetails extends StatelessWidget {
         backgroundImage: imageUrl.isNotEmpty
             ? NetworkImage(imageUrl)
             : const AssetImage("assets/images/avatar.png") as ImageProvider,
-        backgroundColor: Colors.grey,
+        backgroundColor: AppColors.yellow,
       ),
       title: Text(
         name,
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: AppColors.white),
       ),
       subtitle: Text(
         character,
-        style: const TextStyle(color: Colors.white70),
+        style: const TextStyle(color: AppColors.black),
       ),
     );
   }

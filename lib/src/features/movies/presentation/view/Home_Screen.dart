@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:movieapp/src/features/movies/presentation/view/BrowseScreen.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/theme/app_color.dart';
 import '../../data/Models/MovieListModel.dart';
 import '../viewmodels/HomeViewModel.dart';
 import 'Moviedetails.dart';
@@ -18,114 +19,97 @@ class HomeScreen extends StatelessWidget {
       child: Consumer<HomeViewModel>(
         builder: (context, vm, child) {
           if (vm.isLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Scaffold(
+              backgroundColor: AppColors.black,
+              body: Center(child: CircularProgressIndicator()),
+            );
           }
 
           if (vm.errorMessage != null) {
-            return Center(child: Text(vm.errorMessage!));
+            return Scaffold(
+              backgroundColor: AppColors.black,
+              body: Center(
+                child: Text(
+                  vm.errorMessage!,
+                  style: const TextStyle(color: AppColors.white),
+                ),
+              ),
+            );
           }
 
           final movies = vm.movies;
 
-          return Stack(
-            children: [
-              /// الخلفية
-              if (movies.isNotEmpty)
-                Positioned.fill(
-                  child: Image.network(
-                    movies.first.largeCoverImage ?? "",
-                    fit: BoxFit.cover,
-                  ),
-                ),
-
-              /// overlay
-              Positioned.fill(
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withOpacity(0.6),
-                        Colors.black.withOpacity(0.9),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-
-              SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    /// Banner "Available Now"
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Image.asset(
+          return Scaffold(
+            backgroundColor: AppColors.black,
+            body: SafeArea(
+              child: Container(
+                color: AppColors.black,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Image.asset(
                         "assets/images/Available Now.png",
                         width: double.infinity,
-                        alignment: Alignment.topCenter,
+                        height: 100,
                       ),
-                    ),
 
-                    /// 🔹 CarouselSlider
-                    CarouselSlider(
-                      options: CarouselOptions(
-                        height: 300,
-                        viewportFraction: 0.8,
-                        enlargeCenterPage: true,
-                        autoPlay: false,
-                        autoPlayInterval: const Duration(seconds: 3),
-                      ),
-                      items: movies.take(5).map((movie) {
-                        return GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => Moviedetails(movieId: movie.id!),
+                      CarouselSlider(
+                        options: CarouselOptions(
+                          height: 300,
+                          viewportFraction: 0.45,
+                          enlargeCenterPage: true,
+                          enlargeFactor: 0.35,
+                          autoPlay: true,
+                        ),
+                        items: movies.take(5).map((movie) {
+                          return GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      Moviedetails(movieId: movie.id!),
+                                ),
+                              );
+                            },
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: AspectRatio(
+                                aspectRatio: 2 / 3, // شكل البوستر زي السينما
+                                child: Image.network(
+                                  movie.largeCoverImage ?? "",
+                                  fit: BoxFit.cover,
+                                ),
                               ),
-                            );
-                          },
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: Image.network(
-                              movie.largeCoverImage ?? "",
-                              fit: BoxFit.cover,
                             ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
+                          );
+                        }).toList(),
+                      ),
 
-                    const SizedBox(height: 20),
+                      Image.asset(
+                        "assets/images/Watch Now.png",
+                        width: double.infinity,
+                      ),
 
-                    /// Watch Now banner
-                    Image.asset(
-                      "assets/images/Watch Now.png",
-                      width: double.infinity,
-                    ),
-
-                    /// 🔹 Categories Sections
-                    buildCategorySection("Action", movies, context),
-                    buildCategorySection("Drama", movies, context),
-                    buildCategorySection("Horror", movies, context),
-                    buildCategorySection("Comedy", movies, context),
-                    buildCategorySection("Sci-Fi", movies, context),
-
-                    const SizedBox(height: 10),
-                  ],
+                      buildCategorySection("Action", movies, context),
+                      buildCategorySection("Drama", movies, context),
+                      buildCategorySection("Horror", movies, context),
+                      buildCategorySection("Comedy", movies, context),
+                      buildCategorySection("Sci-Fi", movies, context),
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           );
         },
       ),
     );
   }
 
-  /// 🔹 ويدجت للقسم بالكامل
-  Widget buildCategorySection(String title, List<Movies> movies, BuildContext context) {
+  Widget buildCategorySection(
+      String title, List<Movies> movies, BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -138,7 +122,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// 🔹 العنوان مع زر See More
   Widget buildCategoryRow(String title, BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -148,7 +131,7 @@ class HomeScreen extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.white,
               fontSize: 20,
               fontWeight: FontWeight.w500,
             ),
@@ -165,7 +148,7 @@ class HomeScreen extends StatelessWidget {
             child: const Text(
               "See More →",
               style: TextStyle(
-                color: Colors.yellow,
+                color: AppColors.yellow,
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),
@@ -176,7 +159,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// 🔹 قائمة الأفلام
   Widget buildMovieList(List<Movies> movies, BuildContext context) {
     return SizedBox(
       height: 220,

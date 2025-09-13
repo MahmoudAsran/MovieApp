@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movieapp/src/core/theme/app_color.dart';
 import 'package:movieapp/src/features/Profile/presentation/views/ProfileScreen.dart';
 import 'package:movieapp/src/features/movies/presentation/view/BrowseScreen.dart';
 import 'package:movieapp/src/features/search/presentation/views/SearchScreen.dart';
@@ -23,9 +24,9 @@ class _MainLayoutState extends State<MainLayout> {
     return Scaffold(
       backgroundColor: const Color(0xFF121312),
       bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Colors.yellow,
+        selectedItemColor: AppColors.yellow,
         unselectedItemColor: Colors.white,
-        backgroundColor: const Color(0xFF282A28),
+        backgroundColor: const Color(0xFF1f202e),
         currentIndex: currentIndex,
 
         onTap: (index) {

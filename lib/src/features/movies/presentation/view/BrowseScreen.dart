@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movieapp/src/core/theme/app_color.dart';
 import 'package:movieapp/src/features/movies/presentation/view/Moviedetails.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/BrowseViewModel.dart';
@@ -29,7 +30,7 @@ class Browse extends StatelessWidget {
           final movies = vm.movies;
 
           return Scaffold(
-            backgroundColor: const Color(0xFF121312),
+            backgroundColor:  AppColors.black,
             appBar: AppBar(
               title: Text(
                 "${vm.selectedCategory} Movies",
@@ -150,16 +151,16 @@ class Browse extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFFF6BD00) : Colors.transparent,
+        color: selected ? AppColors.yellow : Colors.transparent,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF6BD00), width: 2),
+        border: Border.all(color:  Colors.white, width: 2),
       ),
       child: TextButton(
         onPressed: () => vm.changeCategory(text),
         child: Text(
           text,
           style: TextStyle(
-            color: selected ? Colors.black : const Color(0xFFF6BD00),
+            color: selected ? Colors.black :  Colors.white,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),

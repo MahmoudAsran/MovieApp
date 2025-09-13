@@ -75,7 +75,7 @@ class Onboardingmain extends StatelessWidget {
                         child: const Text(
                           "Explore Now",
                           style: TextStyle(
-                            color: Colors.black,
+                            color: Colors.white,
                             fontSize: 20,
                             fontWeight: FontWeight.w500,
                           ),

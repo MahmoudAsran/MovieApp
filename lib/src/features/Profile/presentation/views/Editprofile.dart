@@ -146,7 +146,7 @@ class EditprofileState extends State<Editprofile> {
                 hintText: "Name",
                 hintStyle: const TextStyle(color: AppColors.white),
                 filled: true,
-                fillColor: AppColors.darkGray,
+                fillColor: Color(0xFF1f202e),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,
@@ -164,7 +164,7 @@ class EditprofileState extends State<Editprofile> {
                 hintText: "Phone",
                 hintStyle: const TextStyle(color: AppColors.white),
                 filled: true,
-                fillColor: AppColors.darkGray,
+                fillColor: Color(0xFF1f202e),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: BorderSide.none,

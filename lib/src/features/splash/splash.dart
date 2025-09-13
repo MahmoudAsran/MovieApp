@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:movieapp/src/core/theme/app_color.dart';
 import 'package:movieapp/src/features/onboarding/presentation/views/view_Main.dart';
 
@@ -17,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     // Wait for 3 seconds then navigate
-    Timer(const Duration(seconds: 3), () {
+    Timer(const Duration(seconds: 5), () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const Onboardingmain()),
@@ -32,31 +33,18 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Spacer(),
+
           // Logo image
           Center(
-            child: Image.asset(
-              "assets/images/splash.png",
-              width: 120,
-              height: 120,
-            ),
+            child: Lottie.asset("assets/lottie/Movie Loading.json",height: 300),
           ),
-          const Spacer(),
-          // Route image
-          Image.asset(
-            "assets/images/Route.png",
-            height: 40,
-          ),
-          const SizedBox(height: 8),
-          // Supervised by text
-          const Text(
-            "Supervised by Mohamed Nabil",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(height: 20),
+          Text("MoviePop",style: TextStyle(
+            fontSize: 35,
+            fontWeight: FontWeight.bold,
+            color: AppColors.yellow,
+            fontStyle: FontStyle.italic
+          ),),
+
         ],
       ),
     );

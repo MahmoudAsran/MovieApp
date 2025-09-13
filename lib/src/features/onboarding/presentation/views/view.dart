@@ -104,7 +104,9 @@ class _OnboardingState extends State<Onboarding> {
                           // Next / Finish button
                           SizedBox(
                             width: double.infinity,
+                            height: 50,
                             child: ElevatedButton(
+
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.yellow,
                                 shape: RoundedRectangleBorder(
@@ -115,7 +117,7 @@ class _OnboardingState extends State<Onboarding> {
                               child: Text(
                                 page.buttonText,
                                 style: const TextStyle(
-                                  color: Colors.black,
+                                  color: Colors.white,
                                   fontSize: 20,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -127,6 +129,7 @@ class _OnboardingState extends State<Onboarding> {
                           if (_currentPage > 0)
                             SizedBox(
                               width: double.infinity,
+                              height: 50,
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.yellow,
@@ -137,7 +140,7 @@ class _OnboardingState extends State<Onboarding> {
                                 onPressed: _prevPage,
                                 child: const Text(
                                   "Back",
-                                  style: TextStyle(color: Colors.black),
+                                  style: TextStyle(color: Colors.white,fontSize: 20),
                                 ),
                               ),
                             ),
